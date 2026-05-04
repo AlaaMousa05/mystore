@@ -1,0 +1,56 @@
+<section class="container page">
+  <div class="page__top">
+    <div>
+      <h1 class="page__title">Products</h1>
+      <p class="page__subtitle">Browse our featured items and add them to your cart.</p>
+    </div>
+  </div>
+
+  <ng-container *ngIf="vm$ | async as vm">
+    <div class="toolbar" *ngIf="vm.state === 'loaded'">
+      <label class="search">
+        <span class="srOnly">Search products</span>
+        <input type="search" placeholder="Search by name…" [formControl]="search" />
+      </label>
+
+      <label class="sort">
+        <span class="srOnly">Sort products</span>
+        <select [formControl]="sort">
+          <option value="featured">Featured</option>
+          <option value="priceAsc">Price: Low to High</option>
+          <option value="priceDesc">Price: High to Low</option>
+        </select>
+      </label>
+
+      <div class="count" aria-live="polite">{{ vm.filtered.length }} items</div>
+    </div>
+
+    <div class="grid" *ngIf="vm.state === 'loaded' && vm.filtered.length > 0">
+      <app-product-card *ngFor="let product of vm.filtered; trackBy: trackById" [product]="product" (addToCart)="addToCart($event)" />
+    </div>
+
+    <div class="state" *ngIf="vm.state === 'loaded' && vm.products.length === 0">
+      <p>No products available right now.</p>
+      <button class="btn btn--secondary" type="button" (click)="retry()">Reload</button>
+    </div>
+
+    <div class="state" *ngIf="vm.state === 'loaded' && vm.products.length > 0 && vm.filtered.length === 0">
+      <p>No products match your search.</p>
+      <button class="btn btn--secondary" type="button" (click)="search.setValue('')">Clear search</button>
+    </div>
+
+    <div class="grid" *ngIf="vm.state === 'loading'" aria-busy="true">
+      <div class="skeletonCard" *ngFor="let _ of [1, 2, 3, 4, 5, 6]">
+        <div class="skeleton skeleton--img"></div>
+        <div class="skeleton skeleton--line"></div>
+        <div class="skeleton skeleton--line short"></div>
+        <div class="skeleton skeleton--btn"></div>
+      </div>
+    </div>
+
+    <div class="state" *ngIf="vm.state === 'error'">
+      <p>Couldn’t load products. Please try again.</p>
+      <button class="btn btn--primary" type="button" (click)="retry()">Retry</button>
+    </div>
+  </ng-container>
+</section>

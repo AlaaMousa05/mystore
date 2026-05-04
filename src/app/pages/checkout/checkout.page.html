@@ -1,0 +1,73 @@
+<section class="container page">
+  <h1 class="page__title">Checkout</h1>
+
+  <div class="layout">
+    <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2 class="card__title">Shipping & payment</h2>
+
+      <label class="field">
+        Name
+        <input type="text" formControlName="name" placeholder="Your full name" />
+        <span
+          class="field__error"
+          *ngIf="(submitted() || form.controls.name.touched) && form.controls.name.invalid"
+        >
+          Name is required (min 3 characters).
+        </span>
+      </label>
+
+      <label class="field">
+        Address
+        <textarea rows="3" formControlName="address" placeholder="Street, city, zip"></textarea>
+        <span
+          class="field__error"
+          *ngIf="(submitted() || form.controls.address.touched) && form.controls.address.invalid"
+        >
+          Address is required.
+        </span>
+      </label>
+
+      <label class="field">
+        Payment details
+        <input
+          type="text"
+          formControlName="paymentDetails"
+          placeholder="Card number or reference"
+        />
+        <span
+          class="field__error"
+          *ngIf="
+            (submitted() || form.controls.paymentDetails.touched) &&
+            form.controls.paymentDetails.invalid
+          "
+        >
+          Payment details are required.
+        </span>
+      </label>
+
+      <button class="btn btn--primary" type="submit" [disabled]="canSubmit()">
+        {{ placingOrder() ? 'Placing order…' : 'Place order' }}
+      </button>
+
+      <div class="formError" *ngIf="isInvalid()">Please fix the highlighted fields.</div>
+    </form>
+
+    <aside class="summary">
+      <div class="summary__title">Order summary</div>
+
+      <div class="summary__items" *ngIf="items$ | async as items">
+        <div class="summary__line" *ngFor="let item of items; trackBy: trackByProductId">
+          <span>{{ item.product.name }} × {{ item.quantity }}</span>
+          <span>{{ item.product.price * item.quantity | currency }}</span>
+        </div>
+      </div>
+
+      <div class="summary__total">
+        <span>Total</span>
+        <strong>{{ total$ | async | currency }}</strong>
+      </div>
+
+      <a class="btn btn--secondary" routerLink="/cart">Back to cart</a>
+    </aside>
+  </div>
+</section>

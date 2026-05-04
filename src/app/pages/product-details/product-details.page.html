@@ -1,0 +1,52 @@
+<section class="container page" *ngIf="vm$ | async as vm">
+  <button class="back" type="button" (click)="goBack()">← Back to products</button>
+
+  <ng-container [ngSwitch]="vm.state">
+    <div *ngSwitchCase="'loading'" class="loadingCard" aria-busy="true">
+      <div class="skeleton skeleton--img"></div>
+      <div class="skeleton skeleton--line"></div>
+      <div class="skeleton skeleton--line short"></div>
+      <div class="skeleton skeleton--btn"></div>
+    </div>
+
+    <ng-container *ngSwitchCase="'loaded'">
+      <div class="details" *ngIf="vm.product as product">
+        <div class="details__imageWrap">
+          <img class="details__image" [ngSrc]="product.url" [alt]="product.name" width="960" height="720" />
+        </div>
+
+        <div class="details__info">
+          <h1 class="details__title">{{ product.name }}</h1>
+          <div class="details__price">{{ product.price | currency }}</div>
+          <p class="details__desc">{{ product.description }}</p>
+
+          <div class="details__actions">
+            <label class="qty">
+              Quantity
+              <input type="number" min="1" step="1" [formControl]="quantity" />
+            </label>
+
+            <button class="btn btn--primary" type="button" (click)="addToCart(product)" [disabled]="adding()">
+              {{ adding() ? 'Adding…' : 'Add to Cart' }}
+            </button>
+          </div>
+
+          <div class="error" *ngIf="quantity.touched && quantity.invalid">Quantity must be at least 1.</div>
+          <a class="link" routerLink="/cart">Go to cart</a>
+        </div>
+      </div>
+    </ng-container>
+
+    <div *ngSwitchCase="'notFound'" class="state">
+      <h1 class="details__title">Product not found</h1>
+      <p class="details__desc">The product you requested does not exist.</p>
+      <a class="btn btn--secondary" routerLink="/">Continue shopping</a>
+    </div>
+
+    <div *ngSwitchCase="'error'" class="state">
+      <h1 class="details__title">Couldn’t load this product</h1>
+      <p class="details__desc">Please try again.</p>
+      <a class="btn btn--secondary" routerLink="/">Back to products</a>
+    </div>
+  </ng-container>
+</section>

@@ -1,0 +1,19 @@
+<article class="card">
+  <a class="card__imageLink" [routerLink]="['/product', product.id]" [attr.aria-label]="product.name">
+    <img class="card__image" [ngSrc]="product.url" [alt]="product.name" width="640" height="480" />
+  </a>
+
+  <div class="card__body">
+    <div class="card__titleRow">
+      <h3 class="card__title">{{ product.name }}</h3>
+      <div class="card__price">{{ product.price | currency }}</div>
+    </div>
+
+    <div class="card__actions">
+      <a class="btn btn--secondary" [routerLink]="['/product', product.id]">Details</a>
+      <button class="btn btn--primary" type="button" (click)="onAdd()" [disabled]="adding()">
+        {{ adding() ? 'Adding…' : 'Add to Cart' }}
+      </button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,31 @@
+<div class="line">
+  <a class="line__imageLink" [routerLink]="['/product', item.product.id]" [attr.aria-label]="item.product.name">
+    <img class="line__image" [ngSrc]="item.product.url" [alt]="item.product.name" width="220" height="160" />
+  </a>
+
+  <div class="line__content">
+    <div class="line__top">
+      <div class="line__name">
+        <a [routerLink]="['/product', item.product.id]">{{ item.product.name }}</a>
+      </div>
+      <button class="linkDanger" type="button" (click)="remove.emit(item.product.id)">Remove</button>
+    </div>
+
+    <div class="line__bottom">
+      <div class="line__price">{{ item.product.price | currency }}</div>
+
+      <label class="qty">
+        Qty
+        <input
+          type="number"
+          min="1"
+          step="1"
+          [(ngModel)]="quantity"
+          (ngModelChange)="emitQuantity($event)"
+        />
+      </label>
+
+      <div class="line__total">{{ item.product.price * quantity | currency }}</div>
+    </div>
+  </div>
+</div>

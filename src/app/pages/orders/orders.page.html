@@ -1,0 +1,37 @@
+<section class="container page">
+  <div class="top">
+    <div>
+      <h1 class="page__title">My Orders</h1>
+      <p class="page__subtitle">Your completed purchases are stored locally in this browser.</p>
+    </div>
+    <a class="btn btn--secondary" routerLink="/">Continue shopping</a>
+  </div>
+
+  <ng-container *ngIf="orders$ | async as orders">
+    <div class="state" *ngIf="orders.length === 0">
+      <p>No orders yet.</p>
+      <a class="btn btn--primary" routerLink="/">Browse products</a>
+    </div>
+
+    <div class="orders" *ngIf="orders.length > 0">
+      <article class="orderCard" *ngFor="let order of orders; trackBy: trackByOrderId">
+        <div class="orderCard__header">
+          <div class="orderCard__title">
+            <div class="orderCard__id">Order #{{ order.id }}</div>
+            <div class="orderCard__date">{{ order.date | date: 'medium' }}</div>
+          </div>
+          <div class="orderCard__total">{{ order.total | currency }}</div>
+        </div>
+
+        <div class="itemsTitle">Items</div>
+        <div class="items">
+          <div class="item" *ngFor="let item of order.items; trackBy: trackByProductId">
+            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+            <span>{{ item.product.price * item.quantity | currency }}</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </ng-container>
+</section>
+

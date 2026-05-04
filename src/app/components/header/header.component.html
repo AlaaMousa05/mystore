@@ -1,0 +1,29 @@
+<header class="header">
+  <div class="container header__content">
+    <a class="brand" routerLink="/" aria-label="MyStore home">MyStore</a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Products</a>
+      <a routerLink="/orders" routerLinkActive="active">My Orders</a>
+      <a routerLink="/cart" routerLinkActive="active" class="cartLink" aria-label="Cart">
+        <span class="cartLink__icon" aria-hidden="true">
+          <!-- Simple cart icon -->
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6h15l-2 8H7L6 6Z" />
+            <path d="M6 6 5 3H2" />
+            <circle cx="9" cy="20" r="1" />
+            <circle cx="18" cy="20" r="1" />
+          </svg>
+        </span>
+        <span class="cartLink__text">Cart</span>
+        <span class="badge" *ngIf="(itemCount$ | async) as count">{{ count }}</span>
+      </a>
+    </nav>
+  </div>
+  <div class="container header__sub" *ngIf="(itemCount$ | async) as count">
+    <ng-container *ngIf="count > 0 && (total$ | async) as total">
+      <span class="header__subText">Cart total:</span>
+      <strong class="header__subValue">{{ total | currency }}</strong>
+    </ng-container>
+  </div>
+</header>

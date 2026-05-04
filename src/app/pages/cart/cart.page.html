@@ -1,0 +1,33 @@
+<section class="container page">
+  <h1 class="page__title">Shopping Cart</h1>
+
+  <ng-container *ngIf="(items$ | async) as items">
+    <div class="empty" *ngIf="items.length === 0; else cart">
+      <p>Your cart is empty.</p>
+      <a class="btn btn--primary" routerLink="/">Continue shopping</a>
+    </div>
+
+    <ng-template #cart>
+      <div class="layout">
+        <div class="items">
+          <app-cart-item
+            *ngFor="let item of items; trackBy: trackByProductId"
+            [item]="item"
+            (remove)="remove($event)"
+            (quantityChange)="updateQuantity($event)"
+          />
+        </div>
+
+        <aside class="summary">
+          <div class="summary__title">Order summary</div>
+          <div class="summary__row">
+            <span>Total</span>
+            <strong>{{ total$ | async | currency }}</strong>
+          </div>
+          <a class="btn btn--primary" routerLink="/checkout">Proceed to checkout</a>
+          <a class="btn btn--secondary" routerLink="/">Add more items</a>
+        </aside>
+      </div>
+    </ng-template>
+  </ng-container>
+</section>
